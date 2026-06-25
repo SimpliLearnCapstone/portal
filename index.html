@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenAI Sense — Companion App Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="prototype-shell">
+    <span class="prototype-label">OpenAI Sense · Companion App Prototype</span>
+
+    <div class="phone-frame">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+
+        <!-- Onboarding -->
+        <div id="screen-onboarding" class="screen active">
+          <div class="onboarding-content onboarding-step" style="display: flex;">
+            <div class="sense-logo">◎</div>
+            <h1>Welcome to Sense</h1>
+            <p>Your AI-native companion for work, learning, and everyday decisions — screen-light, always aware.</p>
+            <div class="step-dots">
+              <span class="step-dot active"></span>
+              <span class="step-dot"></span>
+              <span class="step-dot"></span>
+            </div>
+          </div>
+
+          <div class="onboarding-content onboarding-step" style="display: none;">
+            <div class="pair-animation">📡</div>
+            <h1>Pair your device</h1>
+            <p>Hold Sense near your phone. Make sure Bluetooth is on and the device is charged.</p>
+            <div class="device-pill" style="margin-bottom: 24px;">
+              <span class="dot"></span> Sense detected
+            </div>
+            <div class="step-dots">
+              <span class="step-dot"></span>
+              <span class="step-dot active"></span>
+              <span class="step-dot"></span>
+            </div>
+          </div>
+
+          <div class="onboarding-content onboarding-step" style="display: none;">
+            <h1 style="margin-bottom: 16px;">Permissions</h1>
+            <p style="margin-bottom: 20px;">Sense needs a few permissions to assist you. You control each one.</p>
+            <div class="permission-list">
+              <div class="permission-item">
+                <span>🎙</span>
+                <div>
+                  <strong>Microphone</strong>
+                  <p>Voice commands and meeting capture</p>
+                </div>
+              </div>
+              <div class="permission-item">
+                <span>📷</span>
+                <div>
+                  <strong>Camera</strong>
+                  <p>Visual intelligence when you ask</p>
+                </div>
+              </div>
+              <div class="permission-item">
+                <span>📅</span>
+                <div>
+                  <strong>Calendar</strong>
+                  <p>Briefings and smart scheduling</p>
+                </div>
+              </div>
+            </div>
+            <div class="step-dots">
+              <span class="step-dot"></span>
+              <span class="step-dot"></span>
+              <span class="step-dot active"></span>
+            </div>
+          </div>
+
+          <div style="padding: 0 28px 32px;">
+            <button type="button" class="btn-primary" id="onboarding-next">Continue</button>
+            <button type="button" class="btn-secondary" id="onboarding-skip">Skip to app</button>
+          </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="screen-dashboard" class="screen">
+          <header class="app-header">
+            <div class="header-left">
+              <div>
+                <h1>Good morning, Maya</h1>
+                <div class="subtitle">Thursday, Jun 25</div>
+              </div>
+            </div>
+            <div class="device-pill">
+              <span class="dot"></span> Sense · 78%
+            </div>
+          </header>
+
+          <div class="screen-scroll">
+            <div class="card briefing-card">
+              <div class="card-title">Daily briefing</div>
+              <div class="briefing-time">8:42 AM</div>
+              <p>3 meetings today. Q3 planning at 10:00 needs prep from yesterday's notes. Commute: light traffic, 24 min.</p>
+            </div>
+
+            <div class="stats-row">
+              <div class="stat-box">
+                <div class="stat-value">3</div>
+                <div class="stat-label">Meetings</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value">5</div>
+                <div class="stat-label">Tasks</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value">2</div>
+                <div class="stat-label">Insights</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Up next</div>
+              <div class="list-item" data-goto="memory">
+                <div class="list-icon">📋</div>
+                <div class="list-body">
+                  <div class="event-time">10:00 AM</div>
+                  <strong>Q3 Planning Review</strong>
+                  <span>Sense has prep notes from last sync</span>
+                </div>
+              </div>
+              <div class="list-item">
+                <div class="list-icon">👥</div>
+                <div class="list-body">
+                  <div class="event-time">2:30 PM</div>
+                  <strong>Design critique — Sense prototypes</strong>
+                  <span>With Jony's team</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">AI insights</div>
+              <p>Yesterday's meeting generated 4 action items. 2 are still open — draft follow-up email ready.</p>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Recent conversations</div>
+              <div class="list-item" data-goto="chat">
+                <div class="list-icon">💬</div>
+                <div class="list-body">
+                  <strong>Roadmap priorities</strong>
+                  <span>You asked about MVP sequencing</span>
+                </div>
+                <div class="list-meta">8:15</div>
+              </div>
+              <div class="list-item" data-goto="memory">
+                <div class="list-icon">📝</div>
+                <div class="list-body">
+                  <strong>Product sync summary</strong>
+                  <span>Meeting · 6 action items</span>
+                </div>
+                <div class="list-meta">Yesterday</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat -->
+        <div id="screen-chat" class="screen">
+          <header class="app-header">
+            <div class="header-left">
+              <div>
+                <h1>Chat with Sense</h1>
+                <div class="subtitle">Multimodal · Memory enabled</div>
+              </div>
+            </div>
+            <button type="button" class="icon-btn" aria-label="More">⋯</button>
+          </header>
+
+          <div class="chat-messages" id="chat-messages">
+            <div class="message assistant">
+              Good morning! Your Q3 planning meeting starts in 90 minutes. Want a quick prep summary from yesterday's product sync?
+              <div class="time">Sense · 8:30 AM</div>
+            </div>
+            <div class="message user">
+              Yes, what were the action items?
+              <div class="time">You · 8:31 AM</div>
+            </div>
+            <div class="message assistant">
+              From yesterday: (1) Finalize MVP roadmap, (2) Align hardware prototype with design, (3) Schedule enterprise pilot kickoff, (4) Update validation metrics in backlog.
+              <div class="time">Sense · 8:31 AM</div>
+            </div>
+          </div>
+
+          <div class="chat-input-bar">
+            <input type="text" class="chat-input" id="chat-input" placeholder="Message Sense…" />
+            <button type="button" class="send-btn" id="send-btn" aria-label="Send">↑</button>
+          </div>
+        </div>
+
+        <!-- Memory -->
+        <div id="screen-memory" class="screen">
+          <header class="app-header">
+            <div class="header-left">
+              <div>
+                <h1>Memory</h1>
+                <div class="subtitle">Searchable timeline</div>
+              </div>
+            </div>
+          </header>
+
+          <div class="screen-scroll">
+            <div class="search-bar">
+              <span>🔍</span>
+              <input type="text" placeholder="Search meetings, chats, docs…" />
+            </div>
+
+            <div class="timeline-date">Today</div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <h3>Morning briefing</h3>
+                <p>Calendar summary, commute, overnight email highlights</p>
+                <span class="timeline-tag">Briefing</span>
+              </div>
+            </div>
+
+            <div class="timeline-date">Yesterday</div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <h3>Product sync — OpenAI Sense</h3>
+                <p>Discussed MVP phases, prototype validation gates, and Jira epic structure. 6 action items captured.</p>
+                <span class="timeline-tag">Meeting</span>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <h3>Research: wearable AI landscape</h3>
+                <p>Compared Ray-Ban Meta, Humane pin, and phone-first copilots. Positioning notes saved.</p>
+                <span class="timeline-tag">Research</span>
+              </div>
+            </div>
+
+            <div class="timeline-date">Jun 23</div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <h3>Enterprise pilot discussion</h3>
+                <p>10-org pilot scope, compliance requirements, admin dashboard MVP features.</p>
+                <span class="timeline-tag">Meeting</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings -->
+        <div id="screen-settings" class="screen">
+          <header class="app-header">
+            <div class="header-left">
+              <div>
+                <h1>Settings</h1>
+                <div class="subtitle">Device & privacy</div>
+              </div>
+            </div>
+          </header>
+
+          <div class="screen-scroll">
+            <div class="card">
+              <div class="card-title">Connected device</div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <strong>OpenAI Sense</strong>
+                  <span>Bluetooth · Battery <strong class="battery">78%</strong></span>
+                </div>
+                <div class="device-pill"><span class="dot"></span> Connected</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Privacy</div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <strong>Microphone</strong>
+                  <span>Voice and meetings</span>
+                </div>
+                <div class="toggle on" role="switch" aria-checked="true"></div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <strong>Camera</strong>
+                  <span>Visual intelligence only when asked</span>
+                </div>
+                <div class="toggle on" role="switch" aria-checked="true"></div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <strong>Meeting recording</strong>
+                  <span>Require tap to start each meeting</span>
+                </div>
+                <div class="toggle on" role="switch" aria-checked="true"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Connected services</div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <strong>Google Calendar</strong>
+                  <span>maya@company.com</span>
+                </div>
+                <span style="color: var(--accent); font-size: 12px;">Connected</span>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <strong>Outlook</strong>
+                  <span>Not connected</span>
+                </div>
+                <span style="color: var(--text-muted); font-size: 12px;">Add</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Data</div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <strong>Delete all memories</strong>
+                  <span>Permanent — cannot be undone</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom navigation -->
+        <nav class="bottom-nav hidden" id="bottom-nav">
+          <button type="button" class="nav-item" data-screen="dashboard">
+            <span class="nav-icon">🏠</span>
+            Home
+          </button>
+          <button type="button" class="nav-item" data-screen="chat">
+            <span class="nav-icon">💬</span>
+            Chat
+          </button>
+          <button type="button" class="nav-item" data-screen="memory">
+            <span class="nav-icon">🧠</span>
+            Memory
+          </button>
+          <button type="button" class="nav-item" data-screen="settings">
+            <span class="nav-icon">⚙️</span>
+            Settings
+          </button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
